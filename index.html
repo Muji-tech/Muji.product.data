@@ -56,9 +56,10 @@
 
   /* camera */
   #video-wrap{display:none;margin-bottom:.75rem;border-radius:var(--radius-sm);overflow:hidden;border:0.5px solid var(--border);position:relative;background:#000}
-  #video-wrap video{width:100%;display:block;max-height:200px;object-fit:cover}
-  #scan-line{position:absolute;left:0;right:0;height:2px;background:var(--info);opacity:.8;animation:scanAnim 1.8s ease-in-out infinite}
-  @keyframes scanAnim{0%{top:15%}50%{top:80%}100%{top:15%}}
+  #video-wrap video{width:100%;display:block;max-height:220px;object-fit:cover}
+  #scan-line{position:absolute;left:10%;right:10%;height:2px;background:var(--info);opacity:.9;animation:scanAnim 1.8s ease-in-out infinite}
+  #scan-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70%;height:56px;border:1.5px solid rgba(255,255,255,.5);border-radius:4px;pointer-events:none}
+  @keyframes scanAnim{0%{top:28%}50%{top:68%}100%{top:28%}}
 
   /* buttons */
   .btn-primary{
@@ -97,7 +98,11 @@
     background:var(--bg3);color:var(--text2);
     border:0.5px solid var(--border);
   }
-  .barcode{font-family:'SF Mono',SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--text3);margin-top:7px;letter-spacing:.03em}
+  .prod-detail{margin-top:10px;border-top:0.5px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:5px}
+  .prod-row{display:flex;align-items:baseline;gap:8px}
+  .prod-label{font-size:11px;color:var(--text3);min-width:48px;flex-shrink:0}
+  .prod-val{font-size:13px;color:var(--text2)}
+  .barcode-val{font-family:'SF Mono',SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.03em;color:var(--text3)}
   .del{
     position:absolute;top:11px;right:11px;
     font-size:11px;color:var(--text3);cursor:pointer;
@@ -141,6 +146,7 @@
 
     <div id="video-wrap">
       <video id="video" autoplay playsinline muted></video>
+      <div id="scan-box"></div>
       <div id="scan-line"></div>
     </div>
 
@@ -218,83 +224,120 @@ function setMsg(txt, err) {
 
 function toggleCamera() { scanning ? stopCamera() : startCamera(); }
 
-async function getBestCameraId() {
+/* ── camera helpers ── */
+let activeStream = null;
+let detectInterval = null;
+let quaggaRunning = false;
+
+async function getBestDeviceId() {
   try {
-    // request permission first so labels are populated
-    const tempStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    tempStream.getTracks().forEach(t => t.stop());
+    // get permission first so labels are revealed
+    const tmp = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    tmp.getTracks().forEach(t => t.stop());
 
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    const cameras = devices.filter(d => d.kind === 'videoinput');
+    const all = await navigator.mediaDevices.enumerateDevices();
+    const cams = all.filter(d => d.kind === 'videoinput');
 
-    // filter rear cameras by label (exclude front/selfie/wide/ultra)
-    const rearCams = cameras.filter(d => {
+    // keep rear cameras only
+    const rear = cams.filter(d => {
       const l = d.label.toLowerCase();
       return !l.includes('front') && !l.includes('selfie') && !l.includes('facetime');
     });
+    const pool = rear.length ? rear : cams;
 
-    const pool = rearCams.length ? rearCams : cameras;
-
-    // prefer cameras labeled "main", "wide" (not ultrawide), or highest resolution
-    // avoid ultrawide: labels often contain "ultra" or "0.6x" or "13mm"
-    const filtered = pool.filter(d => {
+    // remove ultrawide
+    const noUltra = pool.filter(d => {
       const l = d.label.toLowerCase();
-      return !l.includes('ultra') && !l.includes('0.6') && !l.includes('ultrawide');
+      return !l.includes('ultra') && !l.includes('0.6') && !l.includes('wide angle');
     });
+    const candidates = noUltra.length ? noUltra : pool;
 
-    const candidates = filtered.length ? filtered : pool;
-
-    // probe each candidate for max resolution — pick highest
+    // pick highest resolution
     let bestId = candidates[0].deviceId;
-    let bestRes = 0;
-
+    let bestPx = 0;
     for (const cam of candidates) {
       try {
         const s = await navigator.mediaDevices.getUserMedia({
           video: { deviceId: { exact: cam.deviceId }, width: { ideal: 4096 }, height: { ideal: 3072 } }
         });
-        const track = s.getVideoTracks()[0];
-        const { width = 0, height = 0 } = track.getSettings();
-        s.getTracks().forEach(t => t.stop());
-        if (width * height > bestRes) { bestRes = width * height; bestId = cam.deviceId; }
+        const t = s.getVideoTracks()[0];
+        const st = t.getSettings();
+        s.getTracks().forEach(x => x.stop());
+        const px = (st.width || 0) * (st.height || 0);
+        if (px > bestPx) { bestPx = px; bestId = cam.deviceId; }
       } catch {}
     }
-
     return bestId;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
 async function startCamera() {
+  scanning = true;
   document.getElementById('video-wrap').style.display = 'block';
   document.getElementById('camBtn').classList.add('active');
   document.getElementById('camBtn').textContent = 'หยุด';
   setMsg('กำลังเลือกกล้อง...');
-  scanning = true;
 
-  const deviceId = await getBestCameraId();
+  let constraints;
+  try {
+    const id = await getBestDeviceId();
+    constraints = id
+      ? { video: { deviceId: { exact: id }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: 'continuous' } }
+      : { video: { facingMode: { exact: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } };
+  } catch {
+    constraints = { video: { facingMode: 'environment' } };
+  }
 
-  const constraints = deviceId
-    ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-    : { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } };
+  try {
+    activeStream = await navigator.mediaDevices.getUserMedia(constraints);
+  } catch {
+    // fallback: any rear cam
+    try { activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
+    catch(e) { setMsg('ไม่สามารถเปิดกล้องได้: ' + e.message, true); stopCamera(); return; }
+  }
 
-  setMsg('เล็งบาร์โค้ด...');
+  const video = document.getElementById('video');
+  video.srcObject = activeStream;
+  await video.play();
+  setMsg('เล็งบาร์โค้ดในกรอบ...');
 
+  // try native BarcodeDetector first (iOS 17+, modern Android Chrome)
+  if (typeof BarcodeDetector !== 'undefined') {
+    const detector = new BarcodeDetector({ formats: ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf'] });
+    detectInterval = setInterval(async () => {
+      if (!scanning) return;
+      try {
+        const codes = await detector.detect(video);
+        if (codes.length) {
+          const code = codes[0].rawValue;
+          document.getElementById('barcode').value = code;
+          setMsg('สแกนได้: ' + code);
+          stopCamera();
+          document.getElementById('nameEn').focus();
+        }
+      } catch {}
+    }, 300);
+  } else {
+    // fallback: Quagga processes video frames via canvas
+    startQuagga();
+  }
+}
+
+function startQuagga() {
+  quaggaRunning = true;
   Quagga.init({
     inputStream: {
       type: 'LiveStream',
       target: document.getElementById('video'),
-      constraints
+      constraints: { facingMode: 'environment' }
     },
     decoder: { readers: ['ean_reader','ean_8_reader','code_128_reader','upc_reader'] },
     locate: true,
     locator: { patchSize: 'medium', halfSample: true }
   }, err => {
-    if (err) { setMsg('ไม่สามารถเปิดกล้องได้', true); stopCamera(); return; }
+    if (err) { setMsg('Quagga error: ' + err, true); stopCamera(); return; }
     Quagga.start();
   });
-
   Quagga.onDetected(result => {
     const code = result.codeResult.code;
     document.getElementById('barcode').value = code;
@@ -305,8 +348,12 @@ async function startCamera() {
 }
 
 function stopCamera() {
-  try { Quagga.stop(); } catch {}
   scanning = false;
+  if (detectInterval) { clearInterval(detectInterval); detectInterval = null; }
+  if (quaggaRunning) { try { Quagga.stop(); } catch {} quaggaRunning = false; }
+  if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; }
+  const video = document.getElementById('video');
+  video.srcObject = null;
   document.getElementById('video-wrap').style.display = 'none';
   document.getElementById('camBtn').classList.remove('active');
   document.getElementById('camBtn').textContent = 'กล้อง';
@@ -382,12 +429,12 @@ function render() {
       <span class="del" onclick="removeProduct(${p.id})">ลบ</span>
       <div class="prod-name">${escHtml(p.name)}</div>
       ${p.desc ? `<div class="prod-desc">${escHtml(p.desc)}</div>` : ''}
-      <div class="prod-meta">
-        ${p.model ? `<span class="tag">${escHtml(p.model)}</span>` : ''}
-        ${p.color ? `<span class="tag">${escHtml(p.color)}</span>` : ''}
-        ${p.size  ? `<span class="tag">${escHtml(p.size)}</span>`  : ''}
+      <div class="prod-detail">
+        ${p.model  ? `<div class="prod-row"><span class="prod-label">รุ่น</span><span class="prod-val">${escHtml(p.model)}</span></div>` : ''}
+        ${p.color  ? `<div class="prod-row"><span class="prod-label">สี</span><span class="prod-val">${escHtml(p.color)}</span></div>` : ''}
+        ${p.size   ? `<div class="prod-row"><span class="prod-label">ขนาด</span><span class="prod-val">${escHtml(p.size)}</span></div>` : ''}
+        ${p.barcode? `<div class="prod-row"><span class="prod-label">Barcode</span><span class="prod-val barcode-val">${escHtml(p.barcode)}</span></div>` : ''}
       </div>
-      ${p.barcode ? `<div class="barcode">${escHtml(p.barcode)}</div>` : ''}
     </div>
   `).join('');
 }
