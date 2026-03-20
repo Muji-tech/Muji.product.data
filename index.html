@@ -23,108 +23,51 @@
   }
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
   .app{max-width:480px;margin:0 auto;padding:1rem 1rem 6rem}
-
-  /* header */
   .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-top:.5rem}
   .header h1{font-size:17px;font-weight:600;letter-spacing:.01em}
   .header-count{font-size:12px;color:var(--text3)}
-
-  /* form card */
   .form-card{background:var(--bg2);border-radius:var(--radius);padding:1rem;margin-bottom:1.25rem}
   .form-card-title{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin-bottom:.875rem}
   .field{margin-bottom:.75rem}
   .field label{display:block;font-size:12px;color:var(--text2);margin-bottom:4px}
-  .field input,.field textarea{
-    width:100%;font-size:15px;padding:10px 12px;
-    border:0.5px solid var(--border2);border-radius:var(--radius-sm);
-    background:var(--bg);color:var(--text);outline:none;
-    -webkit-appearance:none;
-  }
-  .field input:focus,.field textarea:focus{border-color:var(--info)}
-  .field textarea{resize:vertical;height:68px;line-height:1.5}
+  .field input{width:100%;font-size:15px;padding:10px 12px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);outline:none;-webkit-appearance:none;}
+  .field input:focus{border-color:var(--info)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .scan-wrap{display:flex;gap:6px}
   .scan-wrap input{flex:1}
-  .scan-btn{
-    padding:10px 14px;font-size:13px;font-weight:500;
-    border:0.5px solid var(--border2);border-radius:var(--radius-sm);
-    background:var(--bg);color:var(--text);cursor:pointer;white-space:nowrap;flex-shrink:0;
-  }
+  .scan-btn{padding:10px 14px;font-size:13px;font-weight:500;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);cursor:pointer;white-space:nowrap;flex-shrink:0;}
   .scan-btn.active{border-color:var(--info);color:var(--info)}
   .msg{font-size:11px;margin-top:5px;min-height:14px;color:var(--info)}
   .msg.err{color:var(--danger)}
-
-  /* camera */
   #video-wrap{display:none;margin-bottom:.75rem;border-radius:var(--radius-sm);overflow:hidden;border:0.5px solid var(--border);position:relative;background:#000}
   #video-wrap video{width:100%;display:block;max-height:220px;object-fit:cover}
   #scan-line{position:absolute;left:10%;right:10%;height:2px;background:var(--info);opacity:.9;animation:scanAnim 1.8s ease-in-out infinite}
   #scan-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70%;height:56px;border:1.5px solid rgba(255,255,255,.5);border-radius:4px;pointer-events:none}
   @keyframes scanAnim{0%{top:28%}50%{top:68%}100%{top:28%}}
-
-  /* buttons */
-  .btn-primary{
-    width:100%;padding:12px;font-size:15px;font-weight:500;
-    border:none;border-radius:var(--radius-sm);
-    background:var(--text);color:var(--bg);cursor:pointer;margin-top:4px;
-    -webkit-tap-highlight-color:transparent;
-  }
+  .btn-primary{width:100%;padding:12px;font-size:15px;font-weight:500;border:none;border-radius:var(--radius-sm);background:var(--text);color:var(--bg);cursor:pointer;margin-top:4px;-webkit-tap-highlight-color:transparent;}
   .btn-primary:active{opacity:.8}
   .io-row{display:flex;gap:6px;margin-top:8px}
-  .io-btn{
-    flex:1;padding:10px;font-size:13px;font-weight:500;
-    border:0.5px solid var(--border2);border-radius:var(--radius-sm);
-    background:transparent;color:var(--text2);cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-  }
+  .io-btn{flex:1;padding:10px;font-size:13px;font-weight:500;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .io-btn:active{background:var(--bg3)}
-
-  /* divider */
   .divider{height:0.5px;background:var(--border);margin:1.25rem 0}
-
-  /* section title */
   .section-title{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin-bottom:.875rem;display:flex;justify-content:space-between;align-items:center}
-
-  /* product cards */
   .empty{color:var(--text3);font-size:14px;text-align:center;padding:2.5rem 0}
-  .prod-card{
-    background:var(--bg2);border-radius:var(--radius);
-    padding:13px;margin-bottom:10px;position:relative;
-  }
+  .prod-card{background:var(--bg2);border-radius:var(--radius);padding:13px;margin-bottom:10px;position:relative;}
   .prod-name{font-size:15px;font-weight:500;color:var(--text);padding-right:40px;line-height:1.3}
-  .prod-desc{font-size:13px;color:var(--text2);margin-top:5px;line-height:1.5}
-  .prod-meta{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
-  .tag{
-    font-size:11px;padding:3px 9px;border-radius:20px;
-    background:var(--bg3);color:var(--text2);
-    border:0.5px solid var(--border);
-  }
-  .prod-detail{margin-top:10px;border-top:0.5px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:5px}
+  .prod-detail{margin-top:9px;border-top:0.5px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:5px}
   .prod-row{display:flex;align-items:baseline;gap:8px}
-  .prod-label{font-size:11px;color:var(--text3);min-width:48px;flex-shrink:0}
-  .prod-val{font-size:13px;color:var(--text2)}
-  .barcode-val{font-family:'SF Mono',SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.03em;color:var(--text3)}
-  .del{
-    position:absolute;top:11px;right:11px;
-    font-size:11px;color:var(--text3);cursor:pointer;
-    padding:3px 8px;border:0.5px solid var(--border);border-radius:var(--radius-sm);
-    -webkit-tap-highlight-color:transparent;
-  }
+  .prod-label{font-size:11px;color:var(--text3);min-width:60px;flex-shrink:0}
+  .prod-val{font-size:13px;color:var(--text2);word-break:break-all}
+  .upc-val{font-family:'SF Mono',SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.03em;color:var(--text3)}
+  .ts-val{font-size:11px;color:var(--text3)}
+  .cat-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg3);color:var(--text2);border:0.5px solid var(--border);margin-left:6px;vertical-align:middle}
+  .del{position:absolute;top:11px;right:11px;font-size:11px;color:var(--text3);cursor:pointer;padding:3px 8px;border:0.5px solid var(--border);border-radius:var(--radius-sm);-webkit-tap-highlight-color:transparent;}
   .del:active{color:var(--danger);border-color:var(--danger)}
-
-  /* toast */
-  .toast{
-    position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
-    background:var(--text);color:var(--bg);
-    border-radius:var(--radius);padding:9px 18px;
-    font-size:13px;opacity:0;transition:opacity .2s;
-    pointer-events:none;z-index:99;white-space:nowrap;
-    box-shadow:0 4px 16px rgba(0,0,0,.15);
-  }
+  .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:var(--radius);padding:9px 18px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.15);}
   .toast.show{opacity:1}
 </style>
 </head>
 <body>
-
 <div class="app">
   <div class="header">
     <h1>Product Catalog</h1>
@@ -135,10 +78,10 @@
     <div class="form-card-title">เพิ่มสินค้า</div>
 
     <div class="field">
-      <label>Barcode</label>
+      <label>UPC / Barcode</label>
       <div class="scan-wrap">
-        <input id="barcode" type="text" inputmode="numeric" placeholder="สแกนหรือพิมพ์ barcode"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('nameEn').focus()}">
+        <input id="f-upc" type="text" inputmode="numeric" placeholder="สแกนหรือพิมพ์ barcode"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('f-name').focus()}">
         <button class="scan-btn" id="camBtn" onclick="toggleCamera()">กล้อง</button>
       </div>
       <div class="msg" id="msg"></div>
@@ -151,26 +94,26 @@
     </div>
 
     <div class="field">
-      <label>ชื่อสินค้า</label>
-      <input id="nameEn" type="text" placeholder="e.g. Tall Tote Bag">
+      <label>ชื่อสินค้า (Name)</label>
+      <input id="f-name" type="text" placeholder="e.g. Fragrance candle">
     </div>
     <div class="field">
-      <label>คำอธิบาย</label>
-      <textarea id="desc" placeholder="e.g. Precisely cut to reduce wastage."></textarea>
+      <label>รายละเอียด (Detail)</label>
+      <input id="f-detail" type="text" placeholder="e.g. Cedar">
     </div>
     <div class="row">
       <div class="field">
-        <label>สี (Color)</label>
-        <input id="color" type="text" placeholder="e.g. Navy">
+        <label>หมวดหมู่ (Category)</label>
+        <input id="f-category" type="text" placeholder="e.g. H&B">
       </div>
       <div class="field">
-        <label>ขนาด (Size)</label>
-        <input id="size" type="text" placeholder="e.g. L36xW33xT7cm">
+        <label>ที่เก็บ (Location)</label>
+        <input id="f-location" type="text" placeholder="e.g. span">
       </div>
     </div>
     <div class="field">
-      <label>รุ่น (Model)</label>
-      <input id="model" type="text" placeholder="e.g. ECH032ADA">
+      <label>หมายเหตุ (Remarks)</label>
+      <input id="f-remarks" type="text" placeholder="optional">
     </div>
 
     <button class="btn-primary" onclick="addProduct()">+ เพิ่มสินค้า</button>
@@ -182,10 +125,7 @@
   </div>
 
   <div class="divider"></div>
-
-  <div class="section-title">
-    <span>รายการสินค้า</span>
-  </div>
+  <div class="section-title"><span>รายการสินค้า</span></div>
   <div id="list"><div class="empty">ยังไม่มีสินค้า</div></div>
 </div>
 
@@ -193,77 +133,54 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
 <script>
-const STORAGE_KEY = 'product_catalog_v1';
+const STORAGE_KEY = 'product_catalog_v2';
 let products = [];
 let scanning = false;
-
-function load() {
-  try {
-    const d = localStorage.getItem(STORAGE_KEY);
-    if (d) products = JSON.parse(d);
-  } catch {}
-  render();
-}
-
-function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); } catch {}
-}
-
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-function setMsg(txt, err) {
-  const m = document.getElementById('msg');
-  m.textContent = txt;
-  m.className = 'msg' + (err ? ' err' : '');
-}
-
-function toggleCamera() { scanning ? stopCamera() : startCamera(); }
-
-/* ── camera helpers ── */
 let activeStream = null;
 let detectInterval = null;
 let quaggaRunning = false;
 
+function load() {
+  try { const d = localStorage.getItem(STORAGE_KEY); if (d) products = JSON.parse(d); } catch {}
+  render();
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); } catch {}
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+function setMsg(txt, err) {
+  const m = document.getElementById('msg');
+  m.textContent = txt; m.className = 'msg' + (err ? ' err' : '');
+}
+function fv(id) { return document.getElementById(id).value.trim(); }
+function clearForm() {
+  ['f-upc','f-name','f-detail','f-category','f-location','f-remarks'].forEach(id => document.getElementById(id).value = '');
+}
+
+/* ── camera ── */
+function toggleCamera() { scanning ? stopCamera() : startCamera(); }
+
 async function getBestDeviceId() {
   try {
-    // get permission first so labels are revealed
     const tmp = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
     tmp.getTracks().forEach(t => t.stop());
-
     const all = await navigator.mediaDevices.enumerateDevices();
     const cams = all.filter(d => d.kind === 'videoinput');
-
-    // keep rear cameras only
-    const rear = cams.filter(d => {
-      const l = d.label.toLowerCase();
-      return !l.includes('front') && !l.includes('selfie') && !l.includes('facetime');
-    });
+    const rear = cams.filter(d => { const l = d.label.toLowerCase(); return !l.includes('front') && !l.includes('selfie') && !l.includes('facetime'); });
     const pool = rear.length ? rear : cams;
-
-    // remove ultrawide
-    const noUltra = pool.filter(d => {
-      const l = d.label.toLowerCase();
-      return !l.includes('ultra') && !l.includes('0.6') && !l.includes('wide angle');
-    });
+    const noUltra = pool.filter(d => { const l = d.label.toLowerCase(); return !l.includes('ultra') && !l.includes('0.6') && !l.includes('wide angle'); });
     const candidates = noUltra.length ? noUltra : pool;
-
-    // pick highest resolution
-    let bestId = candidates[0].deviceId;
-    let bestPx = 0;
+    let bestId = candidates[0].deviceId, bestPx = 0;
     for (const cam of candidates) {
       try {
-        const s = await navigator.mediaDevices.getUserMedia({
-          video: { deviceId: { exact: cam.deviceId }, width: { ideal: 4096 }, height: { ideal: 3072 } }
-        });
-        const t = s.getVideoTracks()[0];
-        const st = t.getSettings();
+        const s = await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: cam.deviceId }, width: { ideal: 4096 }, height: { ideal: 3072 } } });
+        const st = s.getVideoTracks()[0].getSettings();
         s.getTracks().forEach(x => x.stop());
-        const px = (st.width || 0) * (st.height || 0);
+        const px = (st.width||0)*(st.height||0);
         if (px > bestPx) { bestPx = px; bestId = cam.deviceId; }
       } catch {}
     }
@@ -277,74 +194,49 @@ async function startCamera() {
   document.getElementById('camBtn').classList.add('active');
   document.getElementById('camBtn').textContent = 'หยุด';
   setMsg('กำลังเลือกกล้อง...');
-
   let constraints;
   try {
     const id = await getBestDeviceId();
     constraints = id
-      ? { video: { deviceId: { exact: id }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: 'continuous' } }
+      ? { video: { deviceId: { exact: id }, width: { ideal: 1920 }, height: { ideal: 1080 } } }
       : { video: { facingMode: { exact: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } };
-  } catch {
-    constraints = { video: { facingMode: 'environment' } };
-  }
-
-  try {
-    activeStream = await navigator.mediaDevices.getUserMedia(constraints);
-  } catch {
-    // fallback: any rear cam
+  } catch { constraints = { video: { facingMode: 'environment' } }; }
+  try { activeStream = await navigator.mediaDevices.getUserMedia(constraints); }
+  catch {
     try { activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
     catch(e) { setMsg('ไม่สามารถเปิดกล้องได้: ' + e.message, true); stopCamera(); return; }
   }
-
   const video = document.getElementById('video');
   video.srcObject = activeStream;
   await video.play();
   setMsg('เล็งบาร์โค้ดในกรอบ...');
-
-  // try native BarcodeDetector first (iOS 17+, modern Android Chrome)
   if (typeof BarcodeDetector !== 'undefined') {
     const detector = new BarcodeDetector({ formats: ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf'] });
     detectInterval = setInterval(async () => {
       if (!scanning) return;
       try {
         const codes = await detector.detect(video);
-        if (codes.length) {
-          const code = codes[0].rawValue;
-          document.getElementById('barcode').value = code;
-          setMsg('สแกนได้: ' + code);
-          stopCamera();
-          document.getElementById('nameEn').focus();
-        }
+        if (codes.length) { onScanned(codes[0].rawValue); }
       } catch {}
     }, 300);
-  } else {
-    // fallback: Quagga processes video frames via canvas
-    startQuagga();
-  }
+  } else { startQuagga(); }
 }
 
 function startQuagga() {
   quaggaRunning = true;
   Quagga.init({
-    inputStream: {
-      type: 'LiveStream',
-      target: document.getElementById('video'),
-      constraints: { facingMode: 'environment' }
-    },
+    inputStream: { type: 'LiveStream', target: document.getElementById('video'), constraints: { facingMode: 'environment' } },
     decoder: { readers: ['ean_reader','ean_8_reader','code_128_reader','upc_reader'] },
-    locate: true,
-    locator: { patchSize: 'medium', halfSample: true }
-  }, err => {
-    if (err) { setMsg('Quagga error: ' + err, true); stopCamera(); return; }
-    Quagga.start();
-  });
-  Quagga.onDetected(result => {
-    const code = result.codeResult.code;
-    document.getElementById('barcode').value = code;
-    setMsg('สแกนได้: ' + code);
-    stopCamera();
-    document.getElementById('nameEn').focus();
-  });
+    locate: true, locator: { patchSize: 'medium', halfSample: true }
+  }, err => { if (err) { setMsg('Quagga error: ' + err, true); stopCamera(); return; } Quagga.start(); });
+  Quagga.onDetected(result => onScanned(result.codeResult.code));
+}
+
+function onScanned(code) {
+  document.getElementById('f-upc').value = code;
+  setMsg('สแกนได้: ' + code);
+  stopCamera();
+  document.getElementById('f-name').focus();
 }
 
 function stopCamera() {
@@ -359,24 +251,22 @@ function stopCamera() {
   document.getElementById('camBtn').textContent = 'กล้อง';
 }
 
+/* ── CRUD ── */
 function addProduct() {
-  const name = document.getElementById('nameEn').value.trim();
-  const barcode = document.getElementById('barcode').value.trim();
-  if (!name && !barcode) { setMsg('ต้องมีอย่างน้อย barcode หรือชื่อสินค้า', true); return; }
+  const upc = fv('f-upc'), name = fv('f-name');
+  if (!upc && !name) { setMsg('ต้องมีอย่างน้อย UPC หรือชื่อสินค้า', true); return; }
   products.unshift({
-    id: Date.now(),
+    id: String(Date.now()),
+    upc,
     name: name || '—',
-    desc: document.getElementById('desc').value.trim(),
-    color: document.getElementById('color').value.trim(),
-    size: document.getElementById('size').value.trim(),
-    barcode,
-    model: document.getElementById('model').value.trim()
+    detail:   fv('f-detail'),
+    remarks:  fv('f-remarks'),
+    category: fv('f-category'),
+    location: fv('f-location'),
+    ts: new Date().toISOString()
   });
-  ['nameEn','desc','color','size','barcode','model'].forEach(id => document.getElementById(id).value = '');
-  setMsg('');
-  save();
-  render();
-  document.getElementById('barcode').focus();
+  clearForm(); setMsg(''); save(); render();
+  document.getElementById('f-upc').focus();
   toast('เพิ่มสินค้าแล้ว');
 }
 
@@ -388,18 +278,16 @@ function removeProduct(id) {
 
 function exportJSON() {
   if (!products.length) { toast('ไม่มีข้อมูลให้ export'); return; }
-  const clean = products.map(({ id, ...rest }) => rest);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' }));
-  a.download = 'products_' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast('Export สำเร็จ ' + clean.length + ' รายการ');
+  const date = new Date().toISOString().slice(0,10);
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' }));
+  a.download = 'scan_' + date + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('Export สำเร็จ ' + products.length + ' รายการ');
 }
 
 function importJSON(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     try {
@@ -408,16 +296,34 @@ function importJSON(e) {
       let added = 0;
       data.forEach(item => {
         if (typeof item === 'object' && item !== null) {
-          products.push({ id: Date.now() + Math.random(), ...item });
-          added++;
+          // normalise: support both old schema (barcode/name/...) and new (upc/name/...)
+          const p = {
+            id:       item.id       || String(Date.now() + Math.random()),
+            upc:      item.upc      || item.barcode || '',
+            name:     item.name     || '—',
+            detail:   item.detail   || item.desc    || '',
+            remarks:  item.remarks  || '',
+            category: item.category || '',
+            location: item.location || '',
+            ts:       item.ts       || new Date().toISOString()
+          };
+          products.push(p); added++;
         }
       });
       save(); render();
       toast('Import สำเร็จ ' + added + ' รายการ');
     } catch { toast('ไฟล์ JSON ไม่ถูกต้อง'); }
   };
-  reader.readAsText(file);
-  e.target.value = '';
+  reader.readAsText(file); e.target.value = '';
+}
+
+/* ── render ── */
+function fmtTs(ts) {
+  try {
+    const d = new Date(ts);
+    return d.toLocaleDateString('th-TH', { day:'numeric', month:'short', year:'2-digit' })
+      + ' ' + d.toLocaleTimeString('th-TH', { hour:'2-digit', minute:'2-digit' });
+  } catch { return ts || ''; }
 }
 
 function render() {
@@ -426,14 +332,17 @@ function render() {
   if (!products.length) { list.innerHTML = '<div class="empty">ยังไม่มีสินค้า</div>'; return; }
   list.innerHTML = products.map(p => `
     <div class="prod-card">
-      <span class="del" onclick="removeProduct(${p.id})">ลบ</span>
-      <div class="prod-name">${escHtml(p.name)}</div>
-      ${p.desc ? `<div class="prod-desc">${escHtml(p.desc)}</div>` : ''}
+      <span class="del" onclick="removeProduct('${escHtml(p.id)}')">ลบ</span>
+      <div class="prod-name">
+        ${escHtml(p.name)}
+        ${p.category ? `<span class="cat-badge">${escHtml(p.category)}</span>` : ''}
+      </div>
       <div class="prod-detail">
-        ${p.model  ? `<div class="prod-row"><span class="prod-label">รุ่น</span><span class="prod-val">${escHtml(p.model)}</span></div>` : ''}
-        ${p.color  ? `<div class="prod-row"><span class="prod-label">สี</span><span class="prod-val">${escHtml(p.color)}</span></div>` : ''}
-        ${p.size   ? `<div class="prod-row"><span class="prod-label">ขนาด</span><span class="prod-val">${escHtml(p.size)}</span></div>` : ''}
-        ${p.barcode? `<div class="prod-row"><span class="prod-label">Barcode</span><span class="prod-val barcode-val">${escHtml(p.barcode)}</span></div>` : ''}
+        ${p.detail   ? `<div class="prod-row"><span class="prod-label">Detail</span><span class="prod-val">${escHtml(p.detail)}</span></div>` : ''}
+        ${p.location ? `<div class="prod-row"><span class="prod-label">Location</span><span class="prod-val">${escHtml(p.location)}</span></div>` : ''}
+        ${p.remarks  ? `<div class="prod-row"><span class="prod-label">Remarks</span><span class="prod-val">${escHtml(p.remarks)}</span></div>` : ''}
+        ${p.upc      ? `<div class="prod-row"><span class="prod-label">UPC</span><span class="prod-val upc-val">${escHtml(p.upc)}</span></div>` : ''}
+        ${p.ts       ? `<div class="prod-row"><span class="prod-label">เวลา</span><span class="prod-val ts-val">${fmtTs(p.ts)}</span></div>` : ''}
       </div>
     </div>
   `).join('');
